@@ -1,70 +1,91 @@
-Tents & Trees Puzzle Solver in C
+# 🏕️ Tents & Trees Puzzle Solver in C
 
-This repository contains a C program that implements a logic solver for the "Tents & Trees" puzzle.
+This repository contains a C program that implements a **logic solver** for the classic puzzle **“Tents & Trees.”**  
+It was developed as a solution to **Exercise 5.6.1** from the `Code/Week5/TentsTrees` directory of the **Exercises-In-C** course materials.
 
-The code is a solution for Exercise 5.6.1 from the Code/Week5/TentsTrees directory, found in the Exercises-In-C repository.
+---
 
-About the "Tents & Trees" Puzzle
+## 🧩 About the Puzzle
 
-"Tents & Trees" is a logic puzzle where the player must find the correct placement of tents in a grid based on the following rules:
+**Tents & Trees** is a logic puzzle where you must correctly place tents next to trees on a grid, following these rules:
 
-Pairing: Each tent must be adjacent (horizontally or vertically, i.e., 4-connected) to at least one tree.
+1. **Pairing:**  
+   Each **tent** must be **adjacent (horizontally or vertically)** to at least one **tree**.
+2. **One-to-One:**  
+   Each **tree** must be paired with **exactly one tent**.
+3. **No Touching:**  
+   **Tents** cannot touch each other — not even diagonally.
+4. **Clues:**  
+   The numbers outside the grid indicate how many tents should appear in each **row** and **column**.
 
-One-to-One: Each tree must be adjacent to exactly one tent.
+### Grid symbols
+| Symbol | Meaning   |
+|:-------:|:----------|
+| `*`     | Tree      |
+| `+`     | Tent      |
+| `.`     | Grass     |
+| (space) | Unknown   |
 
-No Touching: Tents cannot touch each other, not even diagonally (i.e., 8-connected).
+---
 
-Clues: The numbers outside each row and column indicate the total number of tents that must be in that specific row or column.
+## 🗂️ Project Structure
 
-Grid character meanings:
+| File | Description |
+|------|--------------|
+| **tt.c** | *(Your implementation)* — the main logic of the solver. Implements all functions declared in `tentstrees.h`, including: `inputboard()`, `solve()`, and `board2str()`. |
+| **driver.c** | *(Provided)* — contains the `main()` function used to test the solver. |
+| **tentstrees.h** | *(Provided)* — defines constants, data structures, and function prototypes. |
+| **Makefile** | *(Provided)* — compiles the project into an executable. |
 
-* : Tree
+---
 
-+ : Tent
+## ⚙️ How to Compile
 
-. : Grass
+Ensure all files (`tt.c`, `driver.c`, `tentstrees.h`, `Makefile`) are in the same directory.  
+Then, compile using:
 
-  : Unknown
-
-Project Structure
-
-This project consists of the following files:
-
-tt.c: (Your Implementation) This is the core logic file. It implements the functions defined in tentstrees.h, including:
-
-inputboard(): Parses input strings to populate the game board.
-
-solve(): Applies a series of logic rules to attempt to solve the puzzle.
-
-board2str(): Converts the current game board state back into a string format.
-
-driver.c: (Provided by course) Contains the main function, acting as a driver to run and test the functionality in tt.c.
-
-tentstrees.h: (Provided by course) The header file that defines the board type, constants, and the function prototypes that tt.c must implement.
-
-Makefile: (Provided by course) The Makefile used to compile the entire project.
-
-How to Compile
-
-Ensure all files (tt.c, driver.c, tentstrees.h, Makefile) are in the same directory. Then, from your terminal, run:
-
+```bash
 make
+```
 
+This will produce an executable file (for example, `driver`) as defined in the Makefile.
 
-This will compile and generate an executable file (e.g., driver) as defined in the Makefile.
+---
 
-Implemented Solving Logic
+## 🧠 Solving Logic
 
-The solve() function attempts to solve the puzzle by repeatedly applying the five specific rules from the exercise:
+The solver repeatedly applies **five logical rules** until no further changes occur:
 
-Rule 1: If a row or column already has its required number of tents, all remaining       (Unknown) cells in that line become . (Grass).
+1. **Row/Column Full:**  
+   If a row or column already contains the required number of tents, all remaining unknown cells become grass (`.`).
+2. **No Adjacent Tree:**  
+   Any unknown cell not 4-connected (up, down, left, right) to a tree becomes grass (`.`).
+3. **Exact Unknowns Left:**  
+   If the number of tents still needed equals the number of unknown cells in a line, all those unknowns become tents (`+`).
+4. **No Touching (8-connected):**  
+   Any unknown cell 8-connected (including diagonals) to a tent becomes grass (`.`).
+5. **Tree with One Unknown Neighbor:**  
+   For any tree with no tents nearby and exactly one unknown adjacent cell, that cell becomes a tent (`+`).
 
-Rule 2: Any       (Unknown) cell that is not 4-connected (adjace) to a tree becomes . (Grass).
+These rules are applied iteratively until the board reaches a stable state.  
+Finally, the program checks if the board satisfies all puzzle constraints.
 
-Rule 3: If, in a row/column, the number of (tents needed - tents found) equals the number of       (Unknown) cells, all those       (Unknown) cells become + (Tents).
+---
 
-Rule 4: Any       (Unknown) cell that is 8-connected (adjacent, including diagonals) to an existing + (Tent) becomes . (Grass).
+## 🧾 Example Output
 
-Rule 5: For any tree, if it has zero 4-connected + (Tents) and exactly one 4-connected       (Unknown) neighbor, that       (Unknown) cell becomes a + (Tent).
+Below is a simplified example of how the board transitions from initial to solved:
 
-The program applies these rules in a loop until no more changes can be made. Finally, the solve() function checks if the resulting board is in a fully valid and complete state according to all puzzle rules.
+```
+Initial:                       Solved:
+*        *                     * + . . + *
+. . . . * .           =>       . . . . * .
+. . . . . .                    . . . . + .
+```
+
+---
+
+## 🧑‍💻 Author
+
+Developed by **Shen Yujing (Owen Shen)**  
+University of Bristol — MSc Computer Science Conversion  
